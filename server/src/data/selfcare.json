@@ -1,0 +1,21 @@
+{
+  "actions": [
+    { "key": "water", "label": "Uống chậm một cốc nước" },
+    { "key": "walk", "label": "Đi bộ hoặc vươn vai 5 phút" },
+    { "key": "write", "label": "Viết suy nghĩ ra giấy" },
+    { "key": "music", "label": "Nghe một bản nhạc không lời" },
+    { "key": "air", "label": "Ra chỗ thoáng, nhìn ra xa 1 phút" },
+    { "key": "talk", "label": "Nói chuyện với một người ở gần" }
+  ],
+  "delayOutcomes": [
+    { "key": "no_need", "label": "Mình thấy không cần hỏi AI nữa" },
+    { "key": "asked_differently", "label": "Mình vẫn hỏi, nhưng hỏi cụ thể và rõ hơn" },
+    { "key": "asked_anyway", "label": "Mình vẫn hỏi như dự định" }
+  ],
+  "pauseReflections": [
+    { "key": "calmer", "label": "Mình thấy bình tĩnh hơn một chút" },
+    { "key": "same", "label": "Mình thấy gần như không đổi" },
+    { "key": "unsure", "label": "Mình chưa chắc" }
+  ],
+  "pauseNote": "Đây là một bài thực hành hỗ trợ, không phải phương pháp điều trị. Cảm xúc không nhất thiết biến mất sau 90 giây, và điều đó hoàn toàn bình thường."
+}

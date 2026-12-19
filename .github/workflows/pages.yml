@@ -1,0 +1,42 @@
+# Tự động build giao diện và đăng lên GitHub Pages mỗi khi bạn push lên nhánh main.
+# CHƯA ĐƯỢC CHẠY THỬ (môi trường phát triển không có GitHub). Xem HUONG-DAN-SUPABASE.md, Bước 5.
+name: Deploy giao dien len GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build giao dien
+        run: npm run build -w client
+        env:
+          # Đặt ở: Settings > Secrets and variables > Actions > Variables > New repository variable
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: client/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

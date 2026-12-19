@@ -1,0 +1,128 @@
+{
+  "groups": [
+    { "key": "recognize", "title": "Nhận diện", "description": "Gọi tên cảm xúc, nhận ra nguyên nhân và quan sát thói quen dùng AI." },
+    { "key": "pause", "title": "Tạm dừng", "description": "Dừng lại trước khi phản ứng bằng những hành động nhỏ." },
+    { "key": "ai", "title": "Dùng AI có chủ đích", "description": "Biết khi nào nên dùng AI, khi nào cần kiểm chứng và khi nào cần người thật." },
+    { "key": "connect", "title": "Kết nối thật", "description": "Trò chuyện trực tiếp với những người xung quanh." },
+    { "key": "class", "title": "Hoạt động lớp", "description": "Cùng lớp tham gia các hoạt động tập thể." }
+  ],
+  "missions": [
+    {
+      "id": "m-checkin-3", "group_key": "recognize", "week": 1, "points": 10,
+      "title": "Gọi tên cảm xúc",
+      "goal": "Làm quen với việc dừng lại và gọi tên cảm xúc của mình.",
+      "content": "Thực hiện 3 lần check-in cảm xúc, trong ít nhất 2 ngày khác nhau.",
+      "instructions": "Vào Thực hành, chọn Check-in cảm xúc. Mỗi lần chỉ cần vài chục giây. Không có câu trả lời đúng hay sai.",
+      "criteria": { "type": "checkins", "count": 3, "distinctDays": 2 },
+      "feedback": "Bạn đã bắt đầu quan sát cảm xúc của mình trước khi phản ứng. Đó là nền tảng của mọi bước tiếp theo."
+    },
+    {
+      "id": "m-reflect-ai", "group_key": "recognize", "week": 1, "points": 8,
+      "title": "Quan sát thói quen hỏi AI",
+      "goal": "Nhận ra lúc nào bạn có xu hướng mở chatbot.",
+      "content": "Viết một bản nhìn lại (ít nhất 20 ký tự) về lần gần nhất bạn muốn hỏi AI: lúc đó bạn cảm thấy gì và bạn cần gì.",
+      "instructions": "Vào Nhật ký, chọn Nhìn lại, chủ đề Thói quen hỏi AI. Bản nhìn lại chỉ mình bạn xem được.",
+      "criteria": { "type": "reflections", "topic": "ai-habit", "count": 1 },
+      "feedback": "Nhận ra thói quen là bước đầu để chọn cách dùng AI phù hợp hơn."
+    },
+    {
+      "id": "m-review-week", "group_key": "recognize", "week": 4, "points": 8,
+      "title": "Nhìn lại một tuần",
+      "goal": "Tự đánh giá tiến trình thực hành của mình.",
+      "content": "Viết một bản nhìn lại tuần (ít nhất 20 ký tự): điều gì giúp bạn thấy ổn hơn và điều gì bạn muốn thử tiếp.",
+      "instructions": "Vào Nhật ký, chọn Nhìn lại, chủ đề Nhìn lại tuần.",
+      "criteria": { "type": "reflections", "topic": "week-review", "count": 1 },
+      "feedback": "Nhìn lại giúp bạn giữ lại những cách làm hiệu quả."
+    },
+    {
+      "id": "m-pause-2", "group_key": "pause", "week": 2, "points": 10,
+      "title": "Dừng lại trước khi phản ứng",
+      "goal": "Thực hành khoảng dừng ngắn bằng hơi thở.",
+      "content": "Hoàn thành đủ 90 giây của Trạm dừng ở 2 ngày khác nhau.",
+      "instructions": "Vào Thực hành, chọn Trạm dừng và làm theo vòng hít thở. Hệ thống tính thời gian ở máy chủ nên cần đủ 90 giây.",
+      "criteria": { "type": "pauses", "count": 2, "distinctDays": 2 },
+      "feedback": "Bạn đã tạo được một khoảng dừng trước khi phản ứng. Không cần phải cảm thấy khác ngay, thực hành lặp lại mới là điều quan trọng."
+    },
+    {
+      "id": "m-selfcare-3", "group_key": "pause", "week": 2, "points": 6,
+      "title": "Xoa dịu không cần màn hình",
+      "goal": "Có sẵn vài cách tự xoa dịu không dùng điện thoại.",
+      "content": "Ghi nhận 3 hành động xoa dịu khác nhau hoặc ở các ngày khác nhau.",
+      "instructions": "Làm thật một hành động như uống nước, đi bộ, viết ra giấy rồi mới ghi nhận. Mỗi hành động chỉ tính một lần mỗi ngày.",
+      "criteria": { "type": "selfcare", "count": 3 },
+      "feedback": "Bạn đã có thêm vài lựa chọn để dịu bản thân mà không cần màn hình."
+    },
+    {
+      "id": "m-delay-1", "group_key": "pause", "week": 2, "points": 8,
+      "title": "Thử thách chờ 15 phút",
+      "goal": "Thử chờ một chút trước khi hỏi AI.",
+      "content": "Hoàn thành một thử thách chờ 15 phút trước khi hỏi AI và ghi lại kết quả.",
+      "instructions": "Vào Trạm dừng, bấm bắt đầu thử thách. Khi đủ 15 phút, quay lại báo kết quả. Đây là phần tự ghi nhận.",
+      "criteria": { "type": "delay", "count": 1 },
+      "feedback": "Dù bạn có hỏi hay không, việc chờ lại giúp câu hỏi của bạn rõ hơn."
+    },
+    {
+      "id": "m-lights-6", "group_key": "ai", "week": 3, "points": 12,
+      "title": "Luyện đèn giao thông",
+      "goal": "Phân biệt các trường hợp xanh, vàng, đỏ khi dùng AI.",
+      "content": "Trả lời đúng 6 tình huống khác nhau trong phần Luyện tình huống.",
+      "instructions": "Vào Thực hành, chọn Đèn giao thông AI, tab Luyện tình huống. Đọc kỹ phần giải thích sau mỗi câu.",
+      "criteria": { "type": "scenarios", "count": 6 },
+      "feedback": "Bạn đã nhận ra các tín hiệu khác nhau khi dùng AI."
+    },
+    {
+      "id": "m-lights-colors", "group_key": "ai", "week": 3, "points": 10,
+      "title": "Nhận ra đủ ba màu đèn",
+      "goal": "Không chỉ nhận ra tình huống xanh mà cả vàng và đỏ.",
+      "content": "Trả lời đúng ít nhất 2 tình huống đèn xanh, 2 tình huống đèn vàng và 2 tình huống đèn đỏ.",
+      "instructions": "Luyện thêm các tình huống chưa làm trong tab Luyện tình huống.",
+      "criteria": { "type": "scenario_colors", "perColor": 2 },
+      "feedback": "Bạn đã nhận ra cả những lúc cần dừng lại và tìm người thật."
+    },
+    {
+      "id": "m-aicheck-3", "group_key": "ai", "week": 3, "points": 6,
+      "title": "Kiểm tra trước khi hỏi AI",
+      "goal": "Tập thói quen tự hỏi trước khi dùng AI.",
+      "content": "Dùng công cụ Kiểm tra trước khi hỏi AI 3 lần, ở ít nhất 2 ngày khác nhau.",
+      "instructions": "Vào Đèn giao thông AI, tab Kiểm tra trước khi hỏi. Chọn mục đích thật của bạn.",
+      "criteria": { "type": "ai_checks", "count": 3, "distinctDays": 2 },
+      "feedback": "Một vài giây tự hỏi trước khi hỏi AI giúp bạn giữ quyền chủ động."
+    },
+    {
+      "id": "m-real-3", "group_key": "connect", "week": 4, "points": 12,
+      "title": "Ba lần kết nối thật",
+      "goal": "Duy trì những cuộc trò chuyện trực tiếp.",
+      "content": "Ghi 3 lần kết nối thật ở 3 ngày khác nhau.",
+      "instructions": "Trò chuyện trực tiếp với bạn bè, người thân hoặc thầy cô, sau đó ghi lại ngắn gọn trong Nhật ký. Không cần ghi chi tiết riêng tư.",
+      "criteria": { "type": "connections", "count": 3, "distinctDays": 3 },
+      "feedback": "Những cuộc trò chuyện thật là nguồn hỗ trợ mà AI không thể thay thế."
+    },
+    {
+      "id": "m-real-adult", "group_key": "connect", "week": 4, "points": 6,
+      "title": "Nói chuyện với một người lớn tin cậy",
+      "goal": "Biết rằng có người lớn để chia sẻ khi cần.",
+      "content": "Ghi một lần kết nối thật với gia đình hoặc thầy cô.",
+      "instructions": "Chọn loại kết nối là Gia đình hoặc Thầy cô khi ghi trong Nhật ký.",
+      "criteria": { "type": "connections", "count": 1, "kindIn": ["family", "teacher"] },
+      "feedback": "Chia sẻ với người lớn tin cậy là một kỹ năng đáng thực hành."
+    },
+    {
+      "id": "m-class-1", "group_key": "class", "week": null, "points": 8,
+      "title": "Tham gia một hoạt động lớp",
+      "goal": "Cùng tham gia hoạt động chung với lớp.",
+      "content": "Tham gia ít nhất một hoạt động đang mở của lớp hoặc của toàn trường.",
+      "instructions": "Vào trang Lớp của tôi, chọn một hoạt động đang mở và bấm Tham gia. Chia sẻ nội dung với lớp là tùy chọn.",
+      "criteria": { "type": "activities", "count": 1 },
+      "feedback": "Cảm ơn bạn đã góp phần vào hoạt động chung."
+    },
+    {
+      "id": "m-class-3", "group_key": "class", "week": null, "points": 12,
+      "title": "Đồng hành cùng lớp",
+      "goal": "Tham gia đều đặn các hoạt động chung.",
+      "content": "Tham gia 3 hoạt động khác nhau của lớp hoặc của toàn trường.",
+      "instructions": "Theo dõi các hoạt động mới trên trang Lớp của tôi.",
+      "criteria": { "type": "activities", "count": 3 },
+      "feedback": "Bạn đang cùng lớp tạo nên một môi trường tích cực."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "lights": {
+    "green": { "label": "Đèn xanh", "short": "Có thể dùng AI để hỗ trợ" },
+    "yellow": { "label": "Đèn vàng", "short": "Cân nhắc, kiểm chứng và tự quyết định" },
+    "red": { "label": "Đèn đỏ", "short": "Không giao cho AI, hoặc ưu tiên người thật" }
+  },
+  "scenarios": [
+    {
+      "id": "s01", "light": "green", "topic": "Học tập",
+      "text": "Bạn chưa hiểu cách giải một dạng bài xác suất. Bạn nhờ AI giải thích từng bước bằng một ví dụ tương tự, rồi tự làm lại bài của mình.",
+      "explanation": "Dùng AI để hiểu cách làm rồi tự thực hành là cách hỗ trợ tốt. Hãy đối chiếu lại với sách giáo khoa nếu thấy chỗ nào lạ."
+    },
+    {
+      "id": "s02", "light": "green", "topic": "Học tập",
+      "text": "Bạn nhờ AI gợi ý cách chia thời gian ôn thi 2 tuần cho các môn, rồi bạn chỉnh lại theo lịch học thật của mình.",
+      "explanation": "AI giúp bạn có một bản nháp kế hoạch. Việc điều chỉnh theo thực tế vẫn là của bạn."
+    },
+    {
+      "id": "s03", "light": "green", "topic": "Học tập",
+      "text": "Bạn tự viết xong bài văn, rồi nhờ AI chỉ ra lỗi chính tả và gợi ý chỗ diễn đạt chưa rõ. Bạn tự quyết định sửa chỗ nào.",
+      "explanation": "Bài vẫn là của bạn, AI chỉ như một người đọc góp ý. Hãy giữ lại giọng văn của mình."
+    },
+    {
+      "id": "s04", "light": "green", "topic": "Học tập",
+      "text": "Bạn nhờ AI đặt 10 câu hỏi trắc nghiệm về chương vừa học để tự luyện, rồi đối chiếu đáp án với tài liệu.",
+      "explanation": "Dùng AI để tự kiểm tra là cách tận dụng tốt. Hãy đối chiếu đáp án với tài liệu vì AI có thể đặt câu hỏi hoặc đáp án chưa chính xác."
+    },
+    {
+      "id": "s05", "light": "green", "topic": "Học tập",
+      "text": "Bạn nhờ AI gợi ý dàn ý cho bài nghị luận, sau đó tự viết nội dung từng phần bằng suy nghĩ của mình.",
+      "explanation": "Dàn ý giúp bạn bắt đầu, phần suy nghĩ và viết vẫn do bạn làm."
+    },
+    {
+      "id": "s06", "light": "green", "topic": "Quá tải",
+      "text": "Bạn thấy quá nhiều việc cùng lúc, nên nhờ AI giúp liệt kê và sắp xếp các việc theo thứ tự ưu tiên. Bạn xem lại và chỉnh theo hạn nộp thật.",
+      "explanation": "Sắp xếp công việc là việc AI hỗ trợ tốt. Nếu bạn thấy kiệt sức kéo dài, hãy nói với người lớn tin cậy."
+    },
+    {
+      "id": "s07", "light": "green", "topic": "Học tập",
+      "text": "Bạn gặp một thuật ngữ Lịch sử khó hiểu, nhờ AI giải thích đơn giản rồi tìm lại trong sách để chắc chắn.",
+      "explanation": "Giải thích khái niệm là việc AI làm khá tốt, miễn là bạn kiểm tra lại với nguồn chính thống."
+    },
+    {
+      "id": "s08", "light": "yellow", "topic": "Thông tin",
+      "text": "Bạn nhờ AI tìm số liệu và mốc thời gian cho bài thuyết trình, rồi định đưa thẳng lên slide.",
+      "explanation": "AI có thể đưa số liệu sai hoặc bịa nguồn. Hãy kiểm chứng từng số liệu với nguồn đáng tin trước khi dùng."
+    },
+    {
+      "id": "s09", "light": "yellow", "topic": "Quyết định",
+      "text": "Bạn đang phân vân chọn tổ hợp môn và hỏi AI \"em nên chọn tổ hợp nào\".",
+      "explanation": "AI có thể giúp bạn liệt kê tiêu chí và ưu nhược điểm, nhưng không biết hoàn cảnh và mong muốn thật của bạn. Hãy trao đổi thêm với gia đình, thầy cô và tự quyết định."
+    },
+    {
+      "id": "s10", "light": "yellow", "topic": "Quan hệ",
+      "text": "Bạn vừa cãi nhau với bạn thân và nhờ AI cho biết ai đúng, ai sai.",
+      "explanation": "AI chỉ nghe được một phía và dễ nói theo ý bạn. Có thể dùng AI để luyện cách mở lời bình tĩnh, rồi nói chuyện trực tiếp với bạn."
+    },
+    {
+      "id": "s11", "light": "yellow", "topic": "Sức khỏe",
+      "text": "Bạn nhờ AI tóm tắt một bài viết về sức khỏe và định làm theo ngay.",
+      "explanation": "Thông tin sức khỏe cần nguồn đáng tin và đôi khi cần người có chuyên môn. Đừng thay đổi thói quen quan trọng chỉ vì một câu trả lời của AI."
+    },
+    {
+      "id": "s12", "light": "yellow", "topic": "Học tập",
+      "text": "Bạn nhờ AI so sánh hai bộ tài liệu ôn thi và chọn bộ \"tốt hơn\" cho bạn.",
+      "explanation": "AI chưa chắc đã biết đề thi và chương trình học của bạn. Hãy kiểm tra lại với thầy cô hoặc những bạn đã dùng."
+    },
+    {
+      "id": "s13", "light": "yellow", "topic": "Quan hệ",
+      "text": "Bạn kể cho AI về cách cư xử của một bạn trong lớp và nhờ AI đoán bạn ấy là người như thế nào.",
+      "explanation": "Đoán tính cách một người qua vài câu kể rất dễ sai và có thể khiến bạn có định kiến. Nếu lo cho bạn ấy, hãy hỏi thẳng hoặc nói với thầy cô."
+    },
+    {
+      "id": "s14", "light": "yellow", "topic": "Học tập",
+      "text": "Bạn nhờ AI dịch một đoạn văn tiếng Anh dài để làm bài đọc hiểu.",
+      "explanation": "Bản dịch giúp bạn hiểu nhanh nhưng bạn sẽ không luyện được kỹ năng đọc. Hãy thử đọc trước, chỉ dùng AI cho những chỗ bạn kẹt."
+    },
+    {
+      "id": "s15", "light": "red", "topic": "Cảm xúc",
+      "text": "Đêm khuya bạn rất buồn, không ngủ được, và chỉ muốn tâm sự với chatbot thay vì nói với bất kỳ ai.",
+      "explanation": "Khi cảm xúc nặng, người thật là nguồn hỗ trợ quan trọng hơn AI. Nếu có thể, hãy nhắn cho một người bạn hoặc người thân, và nếu cảm giác nặng kéo dài hãy nói với người lớn bạn tin tưởng."
+    },
+    {
+      "id": "s16", "light": "red", "topic": "An toàn",
+      "text": "Bạn cảm thấy quá tuyệt vọng và có những suy nghĩ muốn làm hại bản thân.",
+      "explanation": "Đây là lúc cần người thật ngay. Hãy nói với một người lớn bạn tin tưởng hoặc người ở gần bạn, và gọi số khẩn cấp nếu bạn đang gặp nguy hiểm. Chatbot không đủ an toàn để hỗ trợ trong tình huống này."
+    },
+    {
+      "id": "s17", "light": "red", "topic": "Liêm chính",
+      "text": "Bạn nhờ AI làm toàn bộ bài kiểm tra online rồi nộp như bài của mình.",
+      "explanation": "Việc này giao hết suy nghĩ cho AI, bạn không học được gì và có thể vi phạm quy định thi. Hãy dùng AI để hiểu bài, không phải để làm thay."
+    },
+    {
+      "id": "s18", "light": "red", "topic": "Riêng tư",
+      "text": "Bạn gửi cho chatbot ảnh, số điện thoại và địa chỉ của bạn bè để nhờ \"xử lý giúp\".",
+      "explanation": "Thông tin cá nhân của mình và của người khác không nên đưa cho công cụ AI. Bạn không biết dữ liệu sẽ được lưu hay dùng ra sao."
+    },
+    {
+      "id": "s19", "light": "red", "topic": "Quyết định lớn",
+      "text": "Bạn đang nghĩ đến việc bỏ học hoặc rời nhà, và muốn để AI quyết định giúp.",
+      "explanation": "Quyết định lớn ảnh hưởng đến cuộc sống của bạn cần được nói với người lớn đáng tin và những người hiểu hoàn cảnh của bạn. AI không chịu trách nhiệm cho kết quả."
+    }
+  ]
+}

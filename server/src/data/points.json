@@ -1,0 +1,21 @@
+{
+  "dailyPracticeCap": 15,
+  "practice": {
+    "checkin": { "points": 2, "label": "Check-in cảm xúc (tính 1 lần mỗi ngày)" },
+    "pause": { "points": 3, "label": "Hoàn thành Trạm dừng 90 giây (1 lần mỗi ngày)" },
+    "self_care": { "points": 1, "label": "Hành động xoa dịu không màn hình (tối đa 2 lần mỗi ngày)", "maxPerDay": 2 },
+    "delay": { "points": 4, "label": "Hoàn thành thử thách chờ 15 phút (1 lần mỗi ngày)" },
+    "scenario": { "points": 1, "label": "Trả lời đúng một tình huống đèn giao thông (mỗi tình huống 1 lần)" },
+    "ai_check": { "points": 1, "label": "Dùng công cụ kiểm tra trước khi hỏi AI (1 lần mỗi ngày)" },
+    "connection": { "points": 2, "label": "Ghi một kết nối thật (1 lần mỗi ngày)" },
+    "reflection": { "points": 2, "label": "Viết một bản nhìn lại (1 lần mỗi tuần)" }
+  },
+  "classCapPerMember": { "week": 40, "month": 120, "all": 300 },
+  "explain": [
+    "Điểm chỉ được ghi bởi máy chủ khi bạn thật sự hoàn thành hoạt động, không thể tự sửa trên giao diện.",
+    "Mỗi hoạt động chỉ tính điểm một số lần nhất định mỗi ngày, và điểm luyện tập tối đa 15 mỗi ngày, nên bấm lặp lại không giúp ích.",
+    "Điểm của lớp là tổng điểm của các thành viên, mỗi thành viên chỉ được tính tối đa 40 điểm mỗi tuần, 120 điểm mỗi tháng và 300 điểm tổng. Vì vậy lớp có nhiều bạn cùng tham gia sẽ có điểm cao hơn lớp chỉ có vài bạn rất nhiều điểm.",
+    "Điểm không đo sức khỏe tinh thần, không dùng nội dung cảm xúc, và không so sánh cá nhân với nhau.",
+    "Số lớp được hiển thị ở đây chỉ gồm các bạn đã tạo hồ sơ, nên các lớp có sĩ số tham gia khác nhau sẽ có tiềm năng điểm khác nhau."
+  ]
+}

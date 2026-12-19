@@ -1,0 +1,119 @@
+{
+  "emotions": [
+    { "key": "anxious", "label": "Lo lắng / áp lực", "hint": "Hồi hộp, khó tập trung, nghĩ nhiều về điều sắp tới" },
+    { "key": "sad", "label": "Buồn / hụt hẫng", "hint": "Nặng nề, không muốn làm gì" },
+    { "key": "angry", "label": "Tức giận / bức bối", "hint": "Nóng người, muốn phản ứng ngay" },
+    { "key": "lonely", "label": "Cô đơn / trống trải", "hint": "Cảm giác không ai hiểu hoặc không có ai để nói" },
+    { "key": "tired", "label": "Mệt mỏi / quá tải", "hint": "Cạn sức, có quá nhiều việc cùng lúc" },
+    { "key": "unsure", "label": "Chưa gọi được tên", "hint": "Có cảm giác lạ nhưng chưa biết là gì" },
+    { "key": "calm", "label": "Bình tĩnh", "hint": "Khá ổn định" },
+    { "key": "happy", "label": "Vui / hào hứng", "hint": "Nhẹ nhõm, có năng lượng" }
+  ],
+  "causes": [
+    { "key": "study", "label": "Học tập, thi cử, bài tập" },
+    { "key": "friends", "label": "Bạn bè" },
+    { "key": "family", "label": "Gia đình" },
+    { "key": "self", "label": "Về bản thân, lo lắng tương lai" },
+    { "key": "body", "label": "Ngủ ít, cơ thể mệt" },
+    { "key": "ai", "label": "Chuyện liên quan đến việc dùng AI hoặc mạng" },
+    { "key": "other", "label": "Khác / chưa rõ" }
+  ],
+  "headlines": {
+    "anxious": "Bạn vừa gọi tên cảm giác lo lắng / áp lực",
+    "sad": "Bạn vừa gọi tên cảm giác buồn / hụt hẫng",
+    "angry": "Bạn vừa gọi tên cảm giác tức giận / bức bối",
+    "lonely": "Bạn vừa gọi tên cảm giác cô đơn / trống trải",
+    "tired": "Bạn vừa gọi tên cảm giác mệt mỏi / quá tải",
+    "unsure": "Bạn đã dừng lại để quan sát chính mình",
+    "calm": "Bạn đang khá bình tĩnh",
+    "happy": "Bạn đang thấy vui / hào hứng"
+  },
+  "how": "Phản hồi dưới đây được chọn bằng các quy tắc cố định dựa trên 4 thông tin bạn nhập: cảm xúc, mức độ, nguyên nhân và việc bạn có đang muốn hỏi AI không. Hệ thống không đọc hiểu ghi chú và không chẩn đoán.",
+  "negative": ["anxious", "sad", "angry", "lonely", "tired", "unsure"],
+  "rules": [
+    {
+      "id": "base",
+      "when": {},
+      "message": "Gọi tên được cảm xúc là một bước thực hành. Bản ghi này chỉ mình bạn xem được và không có câu trả lời đúng hay sai.",
+      "next": []
+    },
+    {
+      "id": "high-intensity",
+      "when": { "minIntensity": 7, "emotionsIn": ["anxious", "sad", "angry", "lonely", "tired", "unsure"] },
+      "message": "Cảm xúc đang khá mạnh. Một khoảng dừng ngắn trước khi làm hoặc nhắn gì tiếp theo thường giúp bớt vội vàng.",
+      "next": ["pause"]
+    },
+    {
+      "id": "top-intensity",
+      "when": { "minIntensity": 9, "emotionsIn": ["anxious", "sad", "angry", "lonely", "tired", "unsure"] },
+      "message": "Mức này khá nặng. Nếu cảm giác kéo dài hoặc khiến bạn khó chịu đựng, hãy nói với một người lớn bạn tin tưởng (cha mẹ, thầy cô, người phụ trách hỗ trợ học sinh ở trường). Ứng dụng này chỉ là công cụ thực hành, không thay thế sự hỗ trợ đó.",
+      "next": ["human"]
+    },
+    {
+      "id": "ai-urge",
+      "when": { "minIntensity": 6, "aiUrge": true, "emotionsIn": ["anxious", "sad", "angry", "lonely", "tired", "unsure"] },
+      "message": "Bạn đang muốn mở chatbot ngay lúc cảm xúc khá mạnh. Thử chờ 15 phút trước, rồi xem lại bạn còn cần hỏi không, và nếu cần thì hỏi điều gì cụ thể.",
+      "next": ["delay", "traffic-light"]
+    },
+    {
+      "id": "lonely",
+      "when": { "emotionsIn": ["lonely"] },
+      "message": "Cảm giác cô đơn rất đáng được lắng nghe, và người thật vẫn là nguồn hỗ trợ tốt nhất. Có thể nhắn cho một người bạn hoặc người thân, chỉ cần một câu ngắn.",
+      "next": ["real-connection"]
+    },
+    {
+      "id": "study-anxious",
+      "when": { "emotionsIn": ["anxious"], "causesIn": ["study"] },
+      "message": "Với áp lực học tập, chia việc hôm nay thành 2 đến 3 bước nhỏ thường làm bớt nặng nề. Bạn có thể nhờ AI gợi ý cách chia, nhưng hãy tự quyết định thứ tự và tự làm.",
+      "next": ["traffic-light"]
+    },
+    {
+      "id": "friends-angry",
+      "when": { "emotionsIn": ["angry"], "causesIn": ["friends"] },
+      "message": "Khi đang giận, nên đợi cơ thể dịu lại rồi mới nhắn hoặc nói chuyện. Đừng nhờ AI phân xử ai đúng ai sai, vì AI chỉ nghe được một phía.",
+      "next": ["pause", "traffic-light"]
+    },
+    {
+      "id": "family",
+      "when": { "causesIn": ["family"], "minIntensity": 5 },
+      "message": "Chuyện trong gia đình đôi khi khó nói. Chọn lúc cả hai bình tĩnh và nói về cảm giác của mình (\"mình thấy...\") thường dễ được lắng nghe hơn.",
+      "next": ["real-connection"]
+    },
+    {
+      "id": "body",
+      "when": { "causesIn": ["body"] },
+      "message": "Thiếu ngủ và mệt cơ thể làm mọi cảm xúc nặng hơn. Nếu có thể, hãy ưu tiên nghỉ ngơi trước khi quyết định điều gì lớn.",
+      "next": []
+    },
+    {
+      "id": "self",
+      "when": { "causesIn": ["self"], "minIntensity": 6 },
+      "message": "Những suy nghĩ về bản thân và tương lai thường to lên khi đang mệt hoặc căng thẳng. Viết ra giấy ba điều bạn đã làm được gần đây có thể giúp nhìn cân bằng hơn.",
+      "next": ["journal"]
+    },
+    {
+      "id": "ai-cause",
+      "when": { "causesIn": ["ai"] },
+      "message": "Bạn đang nhận ra mối liên hệ giữa cảm xúc và việc dùng AI hoặc mạng. Đó là một quan sát hữu ích. Thử đặt một khoảng chờ trước khi hỏi AI.",
+      "next": ["delay", "traffic-light"]
+    },
+    {
+      "id": "unsure",
+      "when": { "emotionsIn": ["unsure"] },
+      "message": "Chưa gọi được tên cũng không sao. Thử hỏi: cơ thể mình đang thấy gì (nóng, nặng, căng)? Điều đó thường gợi ý tên của cảm xúc.",
+      "next": ["pause"]
+    },
+    {
+      "id": "low-negative",
+      "when": { "maxIntensity": 3, "emotionsIn": ["anxious", "sad", "angry", "lonely", "tired", "unsure"] },
+      "message": "Mức khá nhẹ. Bạn có thể tiếp tục việc đang làm. Nếu muốn, ghi lại điều gì giúp bạn thấy ổn hơn.",
+      "next": []
+    },
+    {
+      "id": "positive",
+      "when": { "emotionsIn": ["calm", "happy"] },
+      "message": "Ghi lại điều đang giúp bạn thấy ổn cũng hữu ích: lần sau bạn có thể dùng lại. Chia sẻ niềm vui với một người thật cũng là một cách kết nối.",
+      "next": ["real-connection"]
+    }
+  ]
+}

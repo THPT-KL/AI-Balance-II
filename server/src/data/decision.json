@@ -1,0 +1,68 @@
+{
+  "how": "Công cụ này chạy theo các quy tắc cố định (không phải AI tạo sinh). Bước 1: mỗi mục đích có một màu đèn gốc. Bước 2: các câu hỏi thêm có thể làm đèn đỏ hơn. Màu cuối cùng là màu nghiêm trọng nhất trong các bước. Nội dung bạn gõ vào ô chủ đề không được lưu, chỉ dùng để điền vào câu hỏi mẫu trên màn hình của bạn.",
+  "purposes": [
+    { "key": "learn", "label": "Hiểu một bài hoặc một khái niệm", "light": "green" },
+    { "key": "plan", "label": "Lập kế hoạch học, ôn tập", "light": "green" },
+    { "key": "feedback", "label": "Nhờ góp ý cho bài do chính mình làm", "light": "green" },
+    { "key": "outline", "label": "Xin dàn ý để tự viết", "light": "green" },
+    { "key": "facts", "label": "Tìm thông tin, số liệu", "light": "yellow" },
+    { "key": "decision", "label": "Phân vân một quyết định của cá nhân", "light": "yellow" },
+    { "key": "conflict", "label": "Mâu thuẫn hoặc hiểu lầm với người khác", "light": "yellow" },
+    { "key": "other", "label": "Việc khác", "light": "yellow" },
+    { "key": "write_for_me", "label": "Nhờ viết thay cả bài để nộp", "light": "red" },
+    { "key": "exam", "label": "Trong lúc đang kiểm tra, thi, hoặc bài chấm điểm", "light": "red" },
+    { "key": "feelings", "label": "Tâm sự khi đang buồn, lo hoặc cô đơn", "light": "red" },
+    { "key": "personal_info", "label": "Gửi thông tin cá nhân (của mình hoặc người khác)", "light": "red" }
+  ],
+  "questions": [
+    { "key": "submit_as_mine", "label": "Mình định nộp hoặc đăng kết quả của AI như là của mình." },
+    { "key": "no_verify", "label": "Mình định làm theo kết quả mà không kiểm tra lại với nguồn đáng tin." },
+    { "key": "intense", "label": "Mình đang rất xúc động, rất mệt hoặc đã rất khuya." },
+    { "key": "big_matter", "label": "Việc này ảnh hưởng lớn đến cuộc sống của mình hoặc người khác." }
+  ],
+  "escalations": [
+    { "id": "e-submit", "when": { "answers": { "submit_as_mine": true } }, "set": "red",
+      "reason": "Bạn định nộp kết quả của AI như của mình: như vậy là giao toàn bộ phần suy nghĩ cho AI." },
+    { "id": "e-noverify-green", "when": { "answers": { "no_verify": true }, "baseIn": ["green"] }, "set": "yellow",
+      "reason": "Dù là việc phù hợp với AI, kết quả vẫn cần được kiểm tra trước khi dùng." },
+    { "id": "e-noverify-facts", "when": { "answers": { "no_verify": true }, "purposeIn": ["facts"] }, "set": "red",
+      "reason": "Làm theo thông tin không kiểm chứng rất dễ dẫn đến sai sót." },
+    { "id": "e-intense-green", "when": { "answers": { "intense": true }, "baseIn": ["green"] }, "set": "yellow",
+      "reason": "Khi đang rất mệt hoặc xúc động, nên chờ một lúc trước khi hỏi để câu hỏi rõ ràng hơn." },
+    { "id": "e-intense-decision", "when": { "answers": { "intense": true }, "purposeIn": ["decision", "conflict"] }, "set": "red",
+      "reason": "Không nên quyết định hoặc phản ứng với người khác khi đang rất xúc động. Hãy chờ cho đến khi bình tĩnh." },
+    { "id": "e-big-matter", "when": { "answers": { "big_matter": true }, "purposeIn": ["decision", "conflict", "other"] }, "set": "red",
+      "reason": "Việc ảnh hưởng lớn cần được bàn với người lớn hoặc người hiểu hoàn cảnh của bạn." }
+  ],
+  "results": {
+    "green": {
+      "title": "Đèn xanh: có thể dùng AI để hỗ trợ",
+      "why": ["Mục đích này phù hợp để AI hỗ trợ, miễn là bạn vẫn là người suy nghĩ và quyết định."],
+      "doInstead": ["Tự làm lại hoặc tự diễn đạt lại kết quả bằng lời của mình.", "Đối chiếu với sách giáo khoa hoặc nguồn đáng tin nếu có thông tin quan trọng."]
+    },
+    "yellow": {
+      "title": "Đèn vàng: cân nhắc, kiểm chứng và tự quyết định",
+      "why": ["AI có thể giúp bạn nghĩ rõ hơn, nhưng không nên là người quyết định thay bạn và có thể sai."],
+      "doInstead": ["Dùng AI để liệt kê tiêu chí, góc nhìn hoặc câu hỏi, rồi tự đưa ra kết luận.", "Kiểm tra thông tin với một nguồn đáng tin hoặc hỏi người có chuyên môn."]
+    },
+    "red": {
+      "title": "Đèn đỏ: nên ưu tiên con người hoặc tự làm",
+      "why": ["Trường hợp này không nên giao phó cho AI, hoặc cần ưu tiên hỗ trợ từ người thật."],
+      "doInstead": ["Nói chuyện trực tiếp với một người bạn, người thân hoặc thầy cô bạn tin tưởng.", "Nếu là bài cần nộp, hãy tự làm và chỉ xin AI giải thích cách làm."]
+    }
+  },
+  "purposeAdvice": {
+    "learn": { "doInstead": ["Nhờ AI giải thích bằng ví dụ, rồi tự làm lại bài mà không nhìn đáp án."], "template": "Mình đang học {topic} và chưa hiểu phần mình đang kẹt. Hãy giải thích từng bước bằng một ví dụ đơn giản, rồi đưa cho mình 3 câu hỏi để tự kiểm tra. Mình sẽ tự làm và đối chiếu với sách giáo khoa." },
+    "plan": { "doInstead": ["Cho AI biết số ngày, số môn và thời gian rảnh thật của bạn để kế hoạch sát thực tế."], "template": "Mình cần lập kế hoạch cho {topic}. Mình có thể học khoảng ... giờ mỗi ngày trong ... ngày. Hãy gợi ý một bản kế hoạch nháp để mình chỉnh lại." },
+    "feedback": { "doInstead": ["Gửi bài do chính bạn viết và yêu cầu AI chỉ ra chỗ chưa rõ, không viết lại thay bạn."], "template": "Đây là bài mình tự viết về {topic}. Hãy chỉ ra 3 chỗ chưa rõ hoặc có lỗi, và giải thích vì sao. Đừng viết lại cả bài, mình sẽ tự sửa." },
+    "outline": { "doInstead": ["Xin dàn ý rồi tự viết từng phần bằng suy nghĩ riêng."], "template": "Mình cần viết về {topic}. Hãy gợi ý một dàn ý gồm các ý chính và câu hỏi gợi mở cho từng phần. Mình sẽ tự viết nội dung." },
+    "facts": { "doInstead": ["Yêu cầu AI nêu nguồn, sau đó tự mở nguồn đó để kiểm tra."], "template": "Mình đang tìm thông tin về {topic}. Hãy liệt kê các ý chính kèm nguồn có thể kiểm chứng, và nói rõ chỗ nào bạn không chắc chắn." },
+    "decision": { "doInstead": ["Nhờ AI giúp lập bảng ưu nhược điểm và câu hỏi tự vấn, sau đó trao đổi với người lớn tin cậy."], "template": "Mình đang phân vân về {topic}. Đừng chọn thay mình. Hãy giúp mình lập bảng ưu và nhược điểm, và đặt 3 câu hỏi để mình tự suy nghĩ." },
+    "conflict": { "doInstead": ["Dùng AI để luyện cách mở lời bình tĩnh, rồi nói chuyện trực tiếp."], "template": "Mình có một hiểu lầm với một người về {topic}. Đừng phân xử ai đúng ai sai. Hãy gợi ý 3 cách mở lời bình tĩnh để mình tự nói chuyện trực tiếp." },
+    "other": { "doInstead": ["Tự hỏi: phần nào mình tự làm được, phần nào mình cần AI giải thích?"], "template": "Mình cần hỗ trợ về {topic}. Hãy giải thích các bước và để mình tự làm phần còn lại." },
+    "write_for_me": { "doInstead": ["Thay vì xin bài hoàn chỉnh, hãy xin dàn ý hoặc xin AI chỉ ra chỗ chưa tốt trong bản nháp của bạn."], "template": "" },
+    "exam": { "doInstead": ["Trong lúc đang kiểm tra hoặc thi, hãy tự làm bài. Sau đó có thể dùng AI để hiểu vì sao mình sai."], "template": "" },
+    "feelings": { "doInstead": ["Gửi một tin nhắn ngắn cho một người bạn hoặc người thân: \"Hôm nay mình hơi buồn, bạn rảnh nói chuyện một chút được không?\"", "Nếu cảm giác nặng kéo dài, hãy nói với người lớn bạn tin tưởng."], "template": "" },
+    "personal_info": { "doInstead": ["Xóa hoặc che số điện thoại, địa chỉ, ảnh và tên thật trước khi hỏi bất kỳ công cụ AI nào."], "template": "" }
+  }
+}
